@@ -1,3 +1,36 @@
+# Library Management System
+
+A Java 17 and Jakarta Persistence reference for authors, publishers, books, categories, and borrowing records backed by PostgreSQL.
+
+## Safe local setup
+
+Create a dedicated PostgreSQL role and database, then load the environment template. The application has no tracked database username or password and fails before Hibernate starts when required configuration is missing.
+
+```bash
+createuser --host=localhost --username=postgres --pwprompt library_app
+createdb --host=localhost --username=postgres --owner=library_app library_management
+
+cp .env.example .env
+# Replace LIBRARY_DB_PASSWORD with the password entered above.
+set -a
+source .env
+set +a
+
+./mvnw compile exec:java -Dexec.mainClass=Main
+```
+
+`LIBRARY_DB_DDL_AUTO` defaults to `validate`, so startup does not recreate the schema. Set it to `create` only for a disposable first-run database. `LIBRARY_DB_SHOW_SQL` defaults to `false`.
+
+## Verification
+
+```bash
+./mvnw --batch-mode --no-transfer-progress test
+```
+
+The configuration regression suite verifies environment mapping and fail-closed startup without opening a database connection.
+
+## Database reference
+
 ### List of relations (obtained via shell command)
 ```bash
 psql -h localhost -p 5432 -U postgres -d library-management-system -c "\dt public.*" -c "\d public.*"
