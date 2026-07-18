@@ -2,6 +2,10 @@
 
 A Java 17 and Jakarta Persistence reference for authors, publishers, books, categories, and borrowing records backed by PostgreSQL.
 
+**Status:** completed persistence learning exercise. It is retained as a
+JPA/PostgreSQL reference rather than presented as a deployed product or a
+supported release stream.
+
 ## Safe local setup
 
 Create a dedicated PostgreSQL role and database, then load the environment template. The application has no tracked database username or password and fails before Hibernate starts when required configuration is missing.
